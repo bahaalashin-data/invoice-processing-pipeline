@@ -1,0 +1,26 @@
+{
+  "title": "Invoice Processing Pipeline",
+  "label": "Personal project",
+  "order": 1,
+  "tagline": "From a supplier's email to a validated database, Excel reports and a live dashboard, with no manual entry.",
+  "problem": [
+    "Supplier invoices arrive by email as ZIPs of PDFs and get keyed in by hand.",
+    "Manual entry is slow, error-prone and hard to trace back to the source email."
+  ],
+  "solution": [
+    "Monitors the inbox over IMAP, validates the sender and attachment, and downloads the ZIP.",
+    "Extracts invoice fields from PDF tables with pdfplumber, including multi-line-item invoices.",
+    "Cleans, deduplicates and validates records; every rejected line is stored with its reason.",
+    "Loads into a 5-table SQLite schema, with each invoice traceable to its source email via message_id.",
+    "Generates a formula-driven Excel report per batch plus a running Master report.",
+    "Replies to the sender automatically and processes every unread email in the same run.",
+    "Streamlit dashboard with Pipeline Monitoring and Business Analytics views."
+  ],
+  "stack": ["Python", "pdfplumber", "SQLite", "openpyxl", "Streamlit", "Plotly", "imaplib / smtplib"],
+  "screenshots": [
+    { "src": "docs/screenshots/pipeline_monitoring.png", "caption": "Pipeline Monitoring" },
+    { "src": "docs/screenshots/business_analytics.png", "caption": "Business Analytics" },
+    { "src": "docs/screenshots/reply_email.png", "caption": "Automatic reply email" }
+  ],
+  "links": [{ "label": "See the architecture", "href": "pipeline_flowchart.png" }]
+}
